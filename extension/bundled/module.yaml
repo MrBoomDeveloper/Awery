@@ -1,0 +1,30 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - //extension/sdk
+  - $libs.kotlinx.coroutines.core
+  - $libs.kotlinx.serialization.json
+  - $libs.ktor.client.core
+  - $libs.ktor.client.cio
+  - $libs.ktor.client.encoding
+
+settings:
+  kotlin:
+    version: 2.5.0
+    serialization:
+      enabled: true
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+  android:
+    namespace: com.mrboomdev.awery.extension.bundled
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

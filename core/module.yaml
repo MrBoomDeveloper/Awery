@@ -1,0 +1,35 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - $libs.kotlin.reflect
+  - $libs.kotlinx.coroutines.core
+  - $libs.kotlinx.serialization.json
+  - $libs.ktor.client.core
+  - $libs.filekit.core
+  - $libs.ktor.client.cio
+  - $libs.ktor.client.encoding
+  - $libs.file.kache
+  - $libs.compose.runtime
+
+dependencies@android:
+  - $libs.androidx.core
+  - $libs.androidx.browser
+
+settings:
+  kotlin:
+    version: 2.5.0
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+  android:
+    namespace: com.mrboomdev.awery.core
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

@@ -1,0 +1,55 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - //core
+  - //extension/sdk
+  - //resources
+  - $libs.compose.components.resources
+  - $libs.kotlin.reflect
+  - $libs.kotlinx.serialization.json
+  - $libs.ktor.client.core
+  - $libs.filekit.core
+  - $libs.compose.runtime
+  - $libs.settings
+  - $libs.settings.coroutines
+  - $libs.room.runtime: exported
+  - $libs.androidx.sqlite
+  - $libs.androidx.sqlite.bundled
+
+settings:
+  kotlin:
+    version: 2.5.0
+    serialization:
+      enabled: true
+    ksp:
+      version: 2.3.16
+      processors:
+        - $libs.room.compiler
+  compose:
+    enabled: true
+    version: 1.13.0
+  android:
+    namespace: com.mrboomdev.awery.data
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21
+
+settings@jvm:
+  kotlin:
+    ksp:
+      processorOptions:
+        room.schemaLocation: ./dbSchemas
+
+settings@android:
+  kotlin:
+    ksp:
+      processorOptions:
+        room.schemaLocation: ./dbSchemas@android

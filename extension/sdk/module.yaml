@@ -1,0 +1,47 @@
+description: Extension development sdk for Awery app.
+
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - $libs.kotlinx.coroutines.core: exported
+  - $libs.kotlinx.serialization.json
+
+settings:
+  kotlin:
+    version: 2.5.0
+    serialization:
+      enabled: true
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+  android:
+    namespace: com.mrboomdev.awery.extension.sdk
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21
+  publishing:
+    enabled: true
+    group: ru.mrboomdev.awery
+    version: 2.0.0
+    signArtifacts: true
+    publishSources: true
+    pom:
+      name: Awery Extension SDK
+      description: Extension development sdk for Awery app.
+      url: https://github.com/MrBoomDeveloper/Awery
+      scm:
+        url: https://github.com/MrBoomDeveloper/Awery.git
+      developers:
+        - name: MrBoomDev
+      licenses:
+        - name: The Apache Licence, Version 2.0
+          url: https://www.apache.org/licenses/LICENSE-2.0.txt
+    mavenCentral:
+      enabled: true

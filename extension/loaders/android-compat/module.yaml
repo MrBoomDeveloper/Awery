@@ -1,0 +1,30 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - //core
+
+dependencies@android:
+  - $libs.androidx.preference: exported
+
+dependencies@jvm:
+  - $libs.filekit.core
+  - $libs.jna
+
+settings:
+  kotlin:
+    version: 2.5.0
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+  android:
+    namespace: com.mrboomdev.awery.extension.loaders.androidcompat
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

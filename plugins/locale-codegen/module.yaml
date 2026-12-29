@@ -1,0 +1,12 @@
+product: jvm/amper-plugin
+
+description: Generates the AweryLocales list and Android locale config from Compose resource directory names.
+
+settings:
+  kotlin:
+    version: 2.5.0
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

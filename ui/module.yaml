@@ -1,0 +1,95 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - $libs.ktor.client.core
+  - $libs.room.runtime
+  - $libs.human.readable
+  - $libs.semver
+  - $libs.fuzzywuzzy
+  - $libs.compose.placeholder.material3
+  - //core
+  - //data
+  - //resources
+  - //extension/sdk
+  - //extension/loaders
+  - $libs.kotlin.reflect
+  - $libs.kotlinx.datetime
+  - $libs.kotlinx.serialization.json
+  - $libs.kotlinx.io.okio
+  - $libs.lifecycle.viewmodel
+  - $libs.lifecycle.savedstate
+  - $libs.compose.runtime
+  - $libs.compose.foundation
+  - $libs.compose.ui
+  - $libs.compose.components.resources
+  - $libs.compose.material3: exported
+  - $libs.haze
+  - $libs.haze.blur
+  - $libs.material.kolor
+  - $libs.coil.compose
+  - $libs.coil.svg
+  - $libs.coil.network.okhttp
+  - $libs.html
+  - $libs.confetti
+  - $libs.filekit.core
+  - $libs.filekit.dialogs
+  - $libs.zoomable
+  - $libs.grid
+  - $libs.navigation.jetpack
+  - $libs.navigation.core.jvm: compile-only
+  - $libs.navigation.jetpack.jvm: compile-only
+  - $libs.kmpalette.core.jvm: compile-only
+  - $libs.kmpalette.extensions.network.jvm: compile-only
+  - $libs.kmpalette.androidx.palette.jvm: compile-only
+  - $libs.kmpalette.bitmap.loader.jvm: compile-only
+
+dependencies@android:
+  - $libs.google.material
+  - $libs.media3.exoplayer
+  - $libs.media3.exoplayer.dash
+  - $libs.media3.exoplayer.hls
+  - $libs.media3.datasource.okhttp
+  - $libs.media3.session
+  - $libs.media3.ui
+  - $libs.media3.ui.compose
+  - $libs.androidx.compose.activity
+  - $libs.accompanist.drawablepainter
+  - $libs.tv.material
+  - $libs.coil.gif
+  - $libs.coil.video
+  - $libs.kmpalette.core: runtime-only
+  - $libs.kmpalette.extensions.network: runtime-only
+
+dependencies@jvm:
+  - $libs.compose.desktop
+  - $libs.vlcj
+  - $libs.kmpalette.core.jvm: runtime-only
+  - $libs.kmpalette.extensions.network.jvm: runtime-only
+  - $libs.kmpalette.androidx.palette.jvm: runtime-only
+  - $libs.kmpalette.bitmap.loader.jvm: runtime-only
+  - $libs.compose.ui.util
+
+settings:
+  kotlin:
+    version: 2.5.0
+    serialization:
+      enabled: true
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+      - -Xcontext-parameters
+  compose:
+    enabled: true
+    version: 1.13.0
+  android:
+    namespace: com.mrboomdev.awery.ui
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

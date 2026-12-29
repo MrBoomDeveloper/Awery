@@ -1,0 +1,42 @@
+product: android/app
+
+dependencies:
+  - //app
+  - //core
+  - //data
+  - //resources
+  - //ui
+  - //extension/loaders
+  - //extension/sdk
+  - $libs.androidx.core
+  - $libs.androidx.splashscreen
+  - $libs.androidx.appcompat
+  - $libs.google.material
+  - $libs.androidx.compose.activity
+  - $libs.androidx.work
+  - $libs.compose.foundation
+  - $libs.compose.ui
+  - $libs.filekit.dialogs
+  - $libs.kotlinx.coroutines.core
+
+settings:
+  kotlin:
+    version: 2.5.0
+  compose:
+    enabled: true
+    version: 1.13.0
+  android:
+    applicationId: com.mrboomdev.awery
+    namespace: com.mrboomdev.awery
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    targetSdk: 37
+    minSdk: 25
+    versionCode: 2
+    versionName: 2.0.1
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

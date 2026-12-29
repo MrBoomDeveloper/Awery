@@ -1,0 +1,65 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - //core
+  - //data
+  - //resources
+  - //extension/sdk
+  - //extension/bundled
+  - //extension/loaders/android-compat
+  - $libs.zip4j
+  - $libs.kotlin.stdlib
+  - $libs.kotlinx.coroutines.core
+  - $libs.kotlinx.serialization.json
+  - $libs.kotlinx.serialization.json.okio
+  - $libs.settings
+  - $libs.ktor.client.core
+  - $libs.filekit.core
+  - $libs.compose.runtime
+  - $libs.compose.components.resources
+  - $libs.jsoup
+  - $libs.ksoup
+  - $libs.nanohttpd
+  - $libs.injekt
+  - $libs.rx.java
+  - $libs.okhttp
+  - $libs.okhttp.brotli
+  - $libs.okhttp.dnsoverhttps
+
+dependencies@android:
+  - $libs.androidx.core
+  - $libs.androidx.webkit
+  - $libs.ackpine.core
+  - $libs.ackpine.ktx
+  - $libs.quickjs.android
+  - $libs.rx.android
+
+dependencies@jvm:
+  - $libs.quickjs.desktop
+  - $libs.dex2jar
+  - $libs.apk.parser
+
+repositories:
+  - id: jitpack
+    url: https://jitpack.io
+
+settings:
+  kotlin:
+    version: 2.5.0
+    serialization:
+      enabled: true
+    freeCompilerArgs:
+      - -Xexpect-actual-classes
+  android:
+    namespace: com.mrboomdev.awery.extension.loaders
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

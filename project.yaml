@@ -1,0 +1,16 @@
+modules:
+  - android-app
+  - app
+  - core
+  - data
+  - desktop-app
+  - extension/bundled
+  - extension/loaders
+  - extension/loaders/android-compat
+  - extension/sdk
+  - plugins/locale-codegen
+  - resources
+  - ui
+
+plugins:
+  - ./plugins/locale-codegen

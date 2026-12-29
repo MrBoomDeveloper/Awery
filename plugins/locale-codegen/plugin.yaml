@@ -1,0 +1,11 @@
+tasks:
+  generateLocales:
+    action: !com.mrboomdev.awery.build.locales.generateLocales
+      composeResourcesDir: ${module.rootDir}/composeResources
+      generatedSourceDir: ${taskOutputDir}/src
+      androidLocaleConfigFile: ${module.rootDir}/../android-app/res/xml/awery_generated_locales_config.xml
+
+generated:
+  sources:
+    - language: kotlin
+      directory: ${tasks.generateLocales.action.generatedSourceDir}

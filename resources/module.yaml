@@ -1,0 +1,32 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+plugins:
+  locale-codegen: enabled
+
+dependencies:
+  - $libs.compose.runtime
+  - $libs.compose.foundation
+  - $libs.compose.components.resources: exported
+
+settings:
+  kotlin:
+    version: 2.5.0
+  compose:
+    enabled: true
+    version: 1.13.0
+    resources:
+      packageName: com.mrboomdev.awery.resources
+      exposedAccessors: true
+  android:
+    namespace: com.mrboomdev.awery.resources
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

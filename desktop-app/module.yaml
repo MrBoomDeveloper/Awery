@@ -1,0 +1,34 @@
+product: jvm/app
+
+repositories:
+  - id: jitpack
+    url: https://jitpack.io
+
+dependencies:
+  - //app
+  - //core
+  - //resources
+  - //ui
+  - $compose.desktop.currentOs
+  - $libs.jewel.standalone
+  - $libs.jewel.window
+  - $libs.kotlinx.coroutines.desktop
+  - $libs.kotlinx.serialization.json
+  - $libs.navigation.jetpack
+  - $libs.navigation.core.jvm
+  - $libs.navigation.jetpack.jvm
+  - $libs.uibooster
+  - $libs.flatlaf.intellij.themes
+
+settings:
+  kotlin:
+    version: 2.5.0
+  compose:
+    enabled: true
+    version: 1.13.0
+  jvm:
+    mainClass: com.mrboomdev.awery.app.MainKt
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21

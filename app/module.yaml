@@ -1,0 +1,37 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - $libs.kotlinx.serialization.json
+  - $libs.filekit.core
+  - $libs.filekit.dialogs
+  - $libs.filekit.coil
+  - $libs.coil.compose
+  - $libs.compose.runtime
+  - //core
+  - //ui
+  - //extension/loaders
+  - //extension/sdk
+  - //data
+  - //resources
+  - //extension/loaders/android-compat
+
+dependencies@android:
+  - $libs.androidx.core
+  - $libs.androidx.work
+
+settings:
+  kotlin:
+    version: 2.5.0
+  android:
+    namespace: com.mrboomdev.awery.shared
+    compileSdk:
+      apiLevel: 37
+      minorApiLevel: 2
+    minSdk: 25
+  jvm:
+    jdk:
+      version: 21
+      distributions: [jetbrains]
+    release: 21
